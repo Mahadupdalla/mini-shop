@@ -1,13 +1,31 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Cart } from './components/Cart.tsx'
 import { ProductList } from './components/ProductList.tsx'
 import { PRODUCTS } from './products.ts'
 import type { CartItem, Product } from './types.ts'
 
+const STORAGE_KEY = 'mini-shop-cart'
+
+// Read the saved cart. Runs once, when the app starts.
+function loadCart(): CartItem[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
+    return Array.isArray(saved) ? saved : []
+  } catch {
+    return []
+  }
+}
+
 function App() {
   // The cart state lives here, in the closest parent of ProductList and Cart.
   // ProductList gets the function that adds, Cart gets the items.
-  const [cart, setCart] = useState<CartItem[]>([])
+  // Passing the function itself means React calls it only on the first render.
+  const [cart, setCart] = useState<CartItem[]>(loadCart)
+
+  // Save the cart after every render where the cart changed.
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart))
+  }, [cart])
 
   function addToCart(product: Product) {
     setCart((current) => {
