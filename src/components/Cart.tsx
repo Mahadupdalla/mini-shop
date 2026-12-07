@@ -3,15 +3,12 @@ import type { CartItem } from '../types.ts'
 
 type CartProps = {
   items: CartItem[]
+  total: number
   onChangeQuantity: (id: number, quantity: number) => void
   onRemove: (id: number) => void
 }
 
-export function Cart({ items, onChangeQuantity, onRemove }: CartProps) {
-  // The total is worked out from the items on every render,
-  // so it always matches what is in the cart.
-  const total = items.reduce((sum, item) => sum + item.priceKes * item.quantity, 0)
-
+export function Cart({ items, total, onChangeQuantity, onRemove }: CartProps) {
   return (
     <section className="panel">
       <h2>Cart</h2>
