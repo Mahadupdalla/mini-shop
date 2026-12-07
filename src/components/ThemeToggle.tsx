@@ -1,4 +1,4 @@
-import { useTheme } from '../ThemeContext.tsx'
+import { useTheme } from '../ThemeContext.ts'
 
 // Reads the theme from context. No props are passed to this component.
 export function ThemeToggle() {

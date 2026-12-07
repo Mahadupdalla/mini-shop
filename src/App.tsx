@@ -3,7 +3,7 @@ import { ProductList } from './components/ProductList.tsx'
 import { ThemeToggle } from './components/ThemeToggle.tsx'
 import { useCart } from './hooks/useCart.ts'
 import { PRODUCTS } from './products.ts'
-import { useTheme } from './ThemeContext.tsx'
+import { useTheme } from './ThemeContext.ts'
 
 function App() {
   // The cart state lives here, in the closest parent of ProductList and Cart.
