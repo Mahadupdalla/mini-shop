@@ -1,4 +1,191 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Each theme sets the same colour names. The rest of the CSS only uses the names. */
+.theme-light {
+  --page: #f1f5f9;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #1e3a8a;
+  --accent-text: #ffffff;
+  --soft: #eef2ff;
+  --danger: #b91c1c;
+}
+
+.theme-dark {
+  --page: #0f172a;
+  --panel: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  --accent: #93c5fd;
+  --accent-text: #0f172a;
+  --soft: #334155;
+  --danger: #fca5a5;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 16px;
+  color: var(--text);
+  background-color: var(--page);
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 8px 0 20px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--accent);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+button {
+  font-size: 1rem;
+  font-family: inherit;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  padding: 8px 14px;
+  color: var(--text);
+  background-color: var(--panel);
+  border: 1px solid var(--border);
+}
+
+/* Products on the left, cart on the right */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  padding: 20px;
+  background-color: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.product-list,
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product,
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.product-name,
+.cart-name {
+  flex: 1;
+}
+
+.product-price,
+.cart-line-total {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-price {
+  color: var(--muted);
+}
+
+.add-button {
+  padding: 8px 12px;
+  white-space: nowrap;
+  color: var(--accent-text);
+  background-color: var(--accent);
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quantity button {
+  width: 30px;
+  height: 30px;
+  font-weight: bold;
+  color: var(--text);
+  background-color: var(--soft);
+}
+
+.quantity-value {
+  min-width: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove-button {
+  padding: 6px 8px;
+  white-space: nowrap;
+  color: var(--danger);
+  background-color: transparent;
+}
+
+.empty-message {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--border);
+  border-radius: 10px;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 0;
+  padding-top: 12px;
+  font-size: 1.2rem;
+  border-top: 2px solid var(--accent);
+}
+
+/* Phones: cart under the products */
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cart-item {
+    flex-wrap: wrap;
+  }
+
+  .cart-name {
+    flex-basis: 100%;
+  }
 }
