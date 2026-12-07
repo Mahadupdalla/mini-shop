@@ -24,12 +24,26 @@ function App() {
     })
   }
 
+  function removeFromCart(id: number) {
+    // filter makes a new array without the removed item
+    setCart((current) => current.filter((item) => item.id !== id))
+  }
+
+  function changeQuantity(id: number, quantity: number) {
+    // Going below 1 takes the item out of the cart
+    if (quantity < 1) {
+      removeFromCart(id)
+      return
+    }
+    setCart((current) => current.map((item) => (item.id === id ? { ...item, quantity } : item)))
+  }
+
   return (
     <main className="app">
       <h1>Mini Shop</h1>
       <div className="layout">
         <ProductList products={PRODUCTS} onAdd={addToCart} />
-        <Cart items={cart} />
+        <Cart items={cart} onChangeQuantity={changeQuantity} onRemove={removeFromCart} />
       </div>
     </main>
   )
